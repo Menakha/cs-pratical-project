@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Your Hall Ticket</h2>
+
+<div class="card">
+<p><b>Roll No:</b> {{ rollno }}</p>
+<p><b>Name:</b> {{ name }}</p>
+<p><b>Class:</b> {{ student_class }}</p>
+<p><b>Subject:</b> {{ subject }}</p>
+<p><b>Exam Date:</b> {{ examdate }}</p>
+
+<br>
+<img src="{{ url_for('static', filename='qrcodes/' + qr) }}"width="150">
+
+<br><br>
+<a href="/download/{{ session['last_id'] }}">
+<button>Download PDF</button>
+</a>
+</div>
+
+{% endblock %}

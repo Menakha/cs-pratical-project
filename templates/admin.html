@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="admin-stats">
+    <div class="stat-box">
+        Total Users<br>{{ total_users }}
+    </div>
+    <div class="stat-box">
+        Total Tickets<br>{{ total_tickets }}
+    </div>
+</div>
+
+<div class="search-box">
+<form method="get">
+<input type="text" name="search" placeholder="Search by Roll No or Name">
+<button type="submit">Search</button>
+</form>
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Roll No</th>
+<th>Name</th>
+<th>Class</th>
+<th>Subject</th>
+<th>Date</th>
+<th>QR</th>
+<th>PDF</th>
+<th>Delete</th>
+</tr>
+
+{% for s in students %}
+<tr>
+<td>{{ s[0] }}</td>          <!-- ID -->
+    <td>{{ s[2] }}</td>          <!-- Roll No -->
+    <td>{{ s[3] }}</td>          <!-- Name -->
+    <td>{{ s[4] }}</td>          <!-- Class -->
+    <td>{{ s[5] }}</td>          <!-- Subject -->
+    <td>{{ s[6] }}</td>
+<td>
+    <img src="{{ url_for('static', filename='qrcodes/' + s[7]) }}" width="60">
+</td>
+
+<td><a href="/download/{{ s[0] }}"><button>PDF</button></a></td>
+<td><a href="/delete/{{ s[0] }}"><button>Delete</button></a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

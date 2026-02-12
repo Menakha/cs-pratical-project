@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="dashboard-body">
+
+<h2>Your Generated Hall Tickets</h2>
+
+<div class="card">
+<table>
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Class</th>
+<th>Subject</th>
+<th>Date</th>
+<th>QR</th>
+<th>PDF</th>
+</tr>
+
+{% for t in tickets %}
+<tr>
+<td>{{ t[1] }}</td>
+<td>{{ t[2] }}</td>
+<td>{{ t[3] }}</td>
+<td>{{ t[4] }}</td>
+<td>{{ t[5] }}</td>
+<td>
+    <img src="{{ url_for('static', filename='qrcodes/' + t[7]) }}" width="80">
+</td>
+
+
+<td><a href="/download/{{ t[0] }}"><button>PDF</button></a></td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</div>
+
+{% endblock %}

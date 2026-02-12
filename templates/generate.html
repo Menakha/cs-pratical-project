@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Generate Hall Ticket</h2>
+
+<div class="card">
+<form method="POST">
+<input type="text" name="rollno" placeholder="Roll Number" required>
+<input type="text" name="name" placeholder="Student Name" required>
+<input type="text" name="class" placeholder="Class" required>
+<input type="text" name="subject" placeholder="Subject" required>
+<input type="date" name="examdate" required>
+<button type="submit">Generate QR</button>
+</form>
+</div>
+
+{% endblock %}
